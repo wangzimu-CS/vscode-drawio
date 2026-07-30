@@ -116,9 +116,12 @@ Draw.loadPlugin((ui) => {
 		console.log(evt);
 		const data = JSON.parse(evt.data) as CustomDrawioAction;
 
+		console.log('(00)====>addEventListener-data.action:', data.action);
+
 		switch (data.action) {
 			case "setNodeSelectionEnabled": {
 				nodeSelectionEnabled = data.enabled;
+				console.log('(00)====>addEventListener:',data);
 				break;
 			}
 			case "linkSelectedNodeWithData": {

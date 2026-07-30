@@ -47,7 +47,7 @@ module.exports = {
 	plugins: [
 		new CleanWebpackPlugin(),
 		new webpack.EnvironmentPlugin({
-			DEV: "0",
+			APP_DEV: "0",
 		}),
 		// Without `as any`, I get "Excessive stack depth comparing types with TS 3.2"
 		new webpack.IgnorePlugin({ resourceRegExp: /^canvas$/ }) as any,

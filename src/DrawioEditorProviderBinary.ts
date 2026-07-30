@@ -90,7 +90,7 @@ export class DrawioEditorProviderBinary
 				await this.drawioEditorService.createDrawioEditorInWebview(
 					webviewPanel,
 					{ kind: "drawio", document },
-					{ isReadOnly: false }
+					{ isReadOnly: true }
 				);
 
 			document.setDrawioClient(editor.drawioClient);

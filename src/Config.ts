@@ -73,6 +73,7 @@ export class Config {
 	}
 
 	public getDiagramConfig(uri: Uri): DiagramConfig {
+		console.log('(11)====>getDiagramConfig:',uri)
 		return new DiagramConfig(uri, this, this.globalState);
 	}
 

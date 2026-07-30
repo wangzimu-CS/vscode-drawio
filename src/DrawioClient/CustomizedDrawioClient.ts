@@ -99,7 +99,9 @@ export class CustomizedDrawioClient extends DrawioClient<
 	}
 
 	protected async handleEvent(evt: CustomDrawioEvent): Promise<void> {
+		// console.log('(00)===>Drawio事件:handleEvent:',evt)
 		if (evt.event === "nodeSelected") {
+			console.log('(00)===>Drawio事件:handleEvent:-nodeSelected:',evt)
 			this.onNodeSelectedEmitter.emit({
 				label: evt.label,
 				linkedData: evt.linkedData,

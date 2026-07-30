@@ -23,6 +23,8 @@ export class DrawioEditorProviderText implements CustomTextEditorProvider {
 			const readonlySchemes = new Set(["git", "conflictResolution"]);
 			const isReadOnly = readonlySchemes.has(document.uri.scheme);
 
+			console.log('(11)=====>resolveCustomTextEditor--[isReadOnly]:',isReadOnly)
+
 			const editor =
 				await this.drawioEditorService.createDrawioEditorInWebview(
 					webviewPanel,

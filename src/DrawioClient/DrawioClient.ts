@@ -51,6 +51,7 @@ export class DrawioClient<
 	>();
 
 	protected sendCustomAction(action: TCustomAction): void {
+		console.log('(00)===>Drawio接口:sendCustomAction:',action)
 		this.sendAction(action);
 	}
 
@@ -91,6 +92,8 @@ export class DrawioClient<
 	}
 
 	protected async handleEvent(evt: { event: string }): Promise<void> {
+
+		console.log('(00)===>Drawio接口:handleEvent:',evt)
 		const drawioEvt = evt as DrawioEvent;
 
 		// A message can be an action *response* (identified by a `message` field

@@ -60,6 +60,7 @@ export class Extension {
 			registerFailableCommand(
 				"hediet.vscode-drawio.newDiagram",
 				async () => {
+					console.log('(00)===>registerFailableCommand')
 					const targetUri = await vscode.window.showSaveDialog({
 						saveLabel: "Create",
 						filters: {

@@ -77,8 +77,10 @@ export class LinkCodeWithSelectedNodeService {
 		private readonly config: Config
 	) {
 		this.dispose.track([
-			editorManager.onEditorOpened.sub(({ editor }) =>
+			editorManager.onEditorOpened.sub(({ editor }) =>{
+				console.log('(00)====>onEditorOpened')
 				this.handleDrawioEditor(editor)
+			}
 			),
 			{
 				dispose: autorun(
@@ -86,6 +88,8 @@ export class LinkCodeWithSelectedNodeService {
 						const activeEditor = editorManager.activeDrawioEditor;
 						this.statusBar.command =
 							toggleCodeLinkActivationCommandName;
+
+						console.log('(000)++++++++++====>')
 
 						if (activeEditor) {
 							this.statusBar.text = `$(link) ${
@@ -131,6 +135,7 @@ export class LinkCodeWithSelectedNodeService {
 
 	@action.bound
 	private async toggleCodeLinkEnabled() {
+		console.log('(00)===>toggleCodeLinkEnabled')
 		const activeEditor = this.editorManager.activeDrawioEditor;
 		if (!activeEditor) {
 			return;
@@ -142,6 +147,7 @@ export class LinkCodeWithSelectedNodeService {
 
 	@action.bound
 	private linkCodeWithSelectedNode(): void {
+		console.log('(00)===>linkCodeWithSelectedNode')
 		const lastActiveDrawioEditor =
 			this.editorManager.lastActiveDrawioEditor;
 		if (!lastActiveDrawioEditor) {
@@ -172,6 +178,7 @@ export class LinkCodeWithSelectedNodeService {
 
 	@action.bound
 	private linkFileWithSelectedNode(file: Uri): void {
+		console.log('(00)====>linkFileWithSelectedNode')
 		const lastActiveDrawioEditor =
 			this.editorManager.lastActiveDrawioEditor;
 		if (!lastActiveDrawioEditor) {
@@ -194,6 +201,8 @@ export class LinkCodeWithSelectedNodeService {
 	private async linkSymbolWithSelectedNode(
 		storeTopLevelSymbol: boolean = false
 	) {
+
+		console.log('(00)====>linkSymbolWithSelectedNode')
 		const lastActiveDrawioEditor =
 			this.editorManager.lastActiveDrawioEditor;
 		if (!lastActiveDrawioEditor) {
@@ -285,8 +294,9 @@ export class LinkCodeWithSelectedNodeService {
 				),
 			});
 		});
-
+		console.log('(00)===>handleDrawioEditor')
 		drawioInstance.onNodeSelected.sub(async ({ linkedData, label }) => {
+			console.log('(00)=====>onNodeSelected:',linkedData)
 			if (!editor.config.codeLinkActivated) {
 				return;
 			}
@@ -506,6 +516,7 @@ async function resolveSymbol(
 async function resolveTopSymbol(
 	path: string
 ): Promise<DeserializedCodePosition | undefined> {
+	console.log('(00)====>resolveTopSymbol')
 	let res = path.split(".");
 	if (res.length == 0) return undefined;
 	// res.length > 0
@@ -525,6 +536,8 @@ async function resolveWorkspaceSymbol(
 		"vscode.executeWorkspaceSymbolProvider",
 		symbolName
 	)) as SymbolInformation[];
+	console.log('(00)====>resolveWorkspaceSymbol')
+	console.log('(00)====>resolveWorkspaceSymbol:result:',result)
 	for (let x of result) console.log(x.name);
 	const filtered = result
 		.filter((r) => r.name === symbolName)

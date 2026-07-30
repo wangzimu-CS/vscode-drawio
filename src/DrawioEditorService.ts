@@ -128,6 +128,8 @@ export class DrawioEditorService {
 			| { kind: "drawio"; document: DrawioBinaryDocument },
 		options: DrawioClientOptions
 	): Promise<DrawioEditor> {
+
+		console.log('(11)===>createDrawioEditorInWebview-getDiagramConfig-[options]:',options)
 		const instance =
 			await this.drawioClientFactory.createDrawioClientInWebview(
 				document.document.uri,

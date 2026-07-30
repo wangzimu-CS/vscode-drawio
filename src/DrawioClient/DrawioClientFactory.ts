@@ -254,6 +254,8 @@ export class DrawioClientFactory {
 		webview: Webview,
 		plugins: { jsCode: string }[]
 	): string {
+		console.log('(11)==>getHtml-[config]:',config)
+		console.log('(11)==>getHtml-[options]:',options)
 		if (config.mode.kind === "offline") {
 			return this.getOfflineHtml(config, options, webview, plugins);
 		} else {

@@ -101,8 +101,12 @@
 				"viewType": "drawio-inline-editor.drawioEditor",
 				"displayName": "Draw.io Inline Editor",
 				"selector": [
-					{ "filenamePattern": "*.drawio" },
-					{ "filenamePattern": "*.dio" }
+					{
+						"filenamePattern": "*.drawio"
+					},
+					{
+						"filenamePattern": "*.dio"
+					}
 				],
 				"priority": "option"
 			},
@@ -110,7 +114,9 @@
 				"viewType": "drawio-inline-editor.markdownEditor",
 				"displayName": "Markdown with Diagrams (Experimental)",
 				"selector": [
-					{ "filenamePattern": "*.md" }
+					{
+						"filenamePattern": "*.md"
+					}
 				],
 				"priority": "option"
 			}
@@ -314,7 +320,14 @@
 					"drawio-inline-editor.theme": {
 						"type": "string",
 						"default": "auto",
-						"enum": ["auto", "kennedy", "min", "atlas", "dark", "sketch"],
+						"enum": [
+							"auto",
+							"kennedy",
+							"min",
+							"atlas",
+							"dark",
+							"sketch"
+						],
 						"description": "Editor UI theme"
 					},
 					"drawio-inline-editor.autoLock": {
@@ -591,13 +604,13 @@
 	"scripts": {
 		"run-script": "node ./scripts/run-script",
 		"lint": "echo 'add linting'",
-		"_lint": "yarn run-script check-version && prettier --check ./src",
-		"build": "yarn build-extension && yarn build-plugins && yarn package-extension",
+		"_lint": "npm run run-script check-version && prettier --check ./src",
+		"build": "npm run build-extension && npm run build-plugins && npm run package-extension",
 		"build-extension": "webpack --mode production",
 		"build-plugins": "webpack --mode production --config ./drawio-custom-plugins/webpack.config.ts",
-		"package-extension": "yarn package-extension-preRelease",
-		"package-extension-stable": "vsce package --yarn --out ./dist/extension.vsix",
-		"package-extension-preRelease": "vsce package --yarn --out ./dist/extension.vsix --pre-release",
+		"package-extension": "npm run package-extension-preRelease",
+		"package-extension-stable": "vsce package --out ./dist/extension.vsix",
+		"package-extension-preRelease": "vsce package --out ./dist/extension.vsix --pre-release",
 		"dev": "webpack --mode development --watch",
 		"dev-drawio-plugins": "webpack --mode development --watch --config ./drawio-custom-plugins/webpack.config.ts",
 		"dev-drawio-plugins-web": "webpack-dev-server --hot --config ./drawio-custom-plugins/webpack.config.ts"

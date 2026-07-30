@@ -6,6 +6,7 @@ export function registerFailableCommand(
 ): Disposable {
 	return commands.registerCommand(commandName, async (...args: any[]) => {
 		try {
+			console.log('(00)===>registerFailableCommand:','sjafkasjlfjaslfjsalfjkld')
 			return await commandFn(...args);
 		} catch (e : any) {
 			window.showErrorMessage("The command failed: " + e.message);
